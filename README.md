@@ -1,6 +1,6 @@
 # LiteCM-UNet
 
-Code, notebooks, results and trained weights for **LiteCM-UNet: Rethinking Local and Global Context for Lightweight Skin Lesion Segmentation** (MIDL 2027 submission).
+Code, notebooks, results and trained weights for **LiteCM-UNet: Coupling Convolution and Selective Scans for Lightweight Skin Lesion Segmentation** (MIDL 2027 submission).
 
 LiteCM-UNet is a 0.409M-parameter CNN-Mamba U-Net. Its encoder block (CMB) and decoder block (CMBA) compose a multi-kernel convolution with a channel-grouped selective scan, and occupy eight of the ten stages.
 
@@ -31,7 +31,7 @@ notebooks/
   02_ablation/         attachment (R-M, R-W, Ap-M, Ap-W) and stage-count ablations (Table 2)
   03_baselines/        the nine baselines of Table 1
   04_evaluation/       evaluation of all 30 checkpoints, Wilcoxon tests, difficulty strata, all metrics
-  05_ph2_fivefold/     training on PH2 alone with five-fold cross-validation (Table 4) and scan-cost accounting (Appendix C)
+  05_ph2_fivefold/     training on PH2 alone with five-fold cross-validation (Table 3) and scan-cost accounting (Appendix C)
   06_figures/          Figure 1 script and the qualitative figure (Figure 3)
 results/               CSV outputs of the evaluation notebook
 weights/               weights_manifest.csv and download link
@@ -44,12 +44,13 @@ weights/               weights_manifest.csv and download link
 | 2 / 6 / 10 stages (Table 2, bottom) | `02_ablation/stages_2.ipynb`, `stages_6.ipynb`, `stages_10.ipynb` (4 stages is Ap-M, 8 stages is LiteCM-UNet) |
 | Baselines (Table 1) | `03_baselines/*.ipynb`, one per network, `RUN_NUMBER` selects the run |
 | Table 1, paired tests, appendix tables | `04_evaluation/evaluate_all_runs.ipynb` |
-| Table 4, LiteCM-UNet row, and Appendix C | `05_ph2_fivefold/litecm_unet_ph2_fivefold_and_scan_cost.ipynb` |
-| Table 4, baselines | `05_ph2_fivefold/baselines_small.ipynb`, `baselines_large.ipynb`, `mkunet.ipynb`, `ultralight_vmunet.ipynb` |
+| Table 3, LiteCM-UNet row, and Appendix C | `05_ph2_fivefold/litecm_unet_ph2_fivefold_and_scan_cost.ipynb` |
+| Table 3, baselines | `05_ph2_fivefold/baselines_small.ipynb` (UNeXt, CMUNeXt-S, Rolling-UNet-S; it also trains EGE-UNet, MALUNet and a four-stage LiteCM-UNet, which the paper does not report) and `baselines_large.ipynb` (Swin-UNet, LightM-UNet). The notebook for the U-Net and Attention U-Net rows is not yet in this repository. |
+| PH2 five-fold runs of MK-UNet and UltraLight VM-UNet (not in the paper) | `05_ph2_fivefold/mkunet.ipynb`, `ultralight_vmunet.ipynb` |
 | Figure 1 | `06_figures/fig1_sota_comparison.py` |
 | Figure 3 | `06_figures/qualitative_isic2018.ipynb` |
 
-**Training recipes.** On PH2 (Table 4), MK-UNet and UltraLight VM-UNet use the recipe they used for Table 1: AdamW lr 1e-4, weight decay 1e-4, constant learning rate, `structure_loss`, 200 and 150 epochs. The other PH2 networks use the shared recipe described in their notebooks. Each notebook sets its recipe in its CONFIG cell (the PH2 overrides are in `PER_MODEL`).
+**Training recipes.** Every network trains for 150 epochs, except U-Net run 1, which was set to 100 on the same 150-epoch schedule (its best epoch is 43). MK-UNet and UltraLight VM-UNet use AdamW lr 1e-4, weight decay 1e-4, a constant learning rate and `structure_loss`, in Table 1 and in their PH2 five-fold notebooks. The other baselines use the shared recipe described in their notebooks, and LiteCM-UNet the two-group recipe of Section 3.4. Each notebook sets its recipe in its CONFIG cell (the PH2 overrides are in `PER_MODEL`).
 
 **Notebook names.** The notebooks were renamed for this repository. The LiteCM-UNet and ablation notebooks keep their working name, "MK-UNet × UltraLight PVM Hybrid", in code identifiers such as `apply_pvm_hybrid` and `HYBRID_STAGES`, because the evaluation notebook and the saved checkpoints refer to them. `evaluate_all_runs.ipynb` finds the other notebooks under their repository names when it runs from a clone, or under their original names in a Kaggle bundle.
 
@@ -78,13 +79,15 @@ model.load_state_dict(ckpt["model_state_dict"])
 
 The architecture definitions are in the corresponding notebooks.
 
+<!-- Citation: authors to be added.
 ## Citation
 
 ```bibtex
 @inproceedings{litecmunet2027,
-  title     = {LiteCM-UNet: Rethinking Local and Global Context for Lightweight Skin Lesion Segmentation},
+  title     = {LiteCM-UNet: Coupling Convolution and Selective Scans for Lightweight Skin Lesion Segmentation},
   author    = {AUTHORS},
   booktitle = {Medical Imaging with Deep Learning (MIDL)},
   year      = {2027}
 }
 ```
+-->
