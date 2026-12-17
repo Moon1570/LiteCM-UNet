@@ -1,0 +1,6 @@
+weights/*/
+*.pth
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+figures/

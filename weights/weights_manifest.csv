@@ -1,0 +1,31 @@
+model,run,file,best_on_isic2018,isic2018_iou,ph2_iou,best_epoch
+LiteCM-UNet,1,weights/litecm_unet/litecm_unet_run1.pth,False,0.8009,0.8671,9
+LiteCM-UNet,2,weights/litecm_unet/litecm_unet_run2.pth,False,0.8096,0.8656,9
+LiteCM-UNet,3,weights/litecm_unet/litecm_unet_run3.pth,True,0.8145,0.87,20
+MK-UNet,1,weights/mkunet/mkunet_run1.pth,False,0.792,0.8412,71
+MK-UNet,2,weights/mkunet/mkunet_run2.pth,False,0.7914,0.8503,71
+MK-UNet,3,weights/mkunet/mkunet_run3.pth,True,0.795,0.8592,24
+UltraLight VM-UNet,1,weights/ultralight_vmunet/ultralight_vmunet_run1.pth,False,0.782,0.8363,88
+UltraLight VM-UNet,2,weights/ultralight_vmunet/ultralight_vmunet_run2.pth,True,0.787,0.8399,80
+UltraLight VM-UNet,3,weights/ultralight_vmunet/ultralight_vmunet_run3.pth,False,0.786,0.8335,49
+CMUNeXt-S,1,weights/cmunext_s/cmunext_s_run1.pth,False,0.7986,0.8491,43
+CMUNeXt-S,2,weights/cmunext_s/cmunext_s_run2.pth,False,0.7878,0.8271,20
+CMUNeXt-S,3,weights/cmunext_s/cmunext_s_run3.pth,True,0.8041,0.8525,43
+UNeXt,1,weights/unext/unext_run1.pth,False,0.7913,0.8457,38
+UNeXt,2,weights/unext/unext_run2.pth,False,0.7962,0.8423,43
+UNeXt,3,weights/unext/unext_run3.pth,True,0.7993,0.842,55
+Rolling-UNet-S,1,weights/rolling_unet_s/rolling_unet_s_run1.pth,True,0.7909,0.8533,33
+Rolling-UNet-S,2,weights/rolling_unet_s/rolling_unet_s_run2.pth,False,0.7875,0.8539,25
+Rolling-UNet-S,3,weights/rolling_unet_s/rolling_unet_s_run3.pth,False,0.7878,0.8521,43
+LightM-UNet,1,weights/lightm_unet/lightm_unet_run1.pth,False,0.7486,0.8131,67
+LightM-UNet,2,weights/lightm_unet/lightm_unet_run2.pth,False,0.7653,0.8273,32
+LightM-UNet,3,weights/lightm_unet/lightm_unet_run3.pth,True,0.787,0.8499,43
+U-Net,1,weights/unet/unet_run1.pth,False,0.7764,0.8399,43
+U-Net,2,weights/unet/unet_run2.pth,False,0.7731,0.8371,55
+U-Net,3,weights/unet/unet_run3.pth,True,0.7773,0.8281,43
+Attention U-Net,1,weights/attention_unet/attention_unet_run1.pth,False,0.7696,0.7889,24
+Attention U-Net,2,weights/attention_unet/attention_unet_run2.pth,False,0.7693,0.8223,55
+Attention U-Net,3,weights/attention_unet/attention_unet_run3.pth,True,0.7778,0.8345,34
+Swin-UNet,1,weights/swin_unet/swin_unet_run1.pth,False,0.7132,0.7851,123
+Swin-UNet,2,weights/swin_unet/swin_unet_run2.pth,True,0.778,0.8135,110
+Swin-UNet,3,weights/swin_unet/swin_unet_run3.pth,False,0.7197,0.7719,104
