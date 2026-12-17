@@ -8,3 +8,4 @@ figures/
 # Paper sources (LaTeX zip) and partial browser downloads
 *.zip
 *.crdownload
+manuscript*/
