@@ -66,7 +66,7 @@ Point the dataset paths in each notebook's CONFIG cell to your copies.
 
 ## Weights
 
-All 30 checkpoints behind Table 1 (10 networks x 3 runs) are available here: **[Google Drive](GOOGLE_DRIVE_LINK)**.
+All 30 checkpoints behind Table 1 (10 networks x 3 runs) are on **[Google Drive](https://drive.google.com/drive/folders/14GFkYAeg2bb2Dg_IAtaSasH-y9qQMyXI?usp=sharing)**. Download the `weights` folder and unpack it at the repository root, so the files sit at `weights/<network>/<network>_run<k>.pth`.
 
 `weights/weights_manifest.csv` lists every file with its ISIC 2018 and PH2 IoU, the epoch selected on the validation split, and the best run of each network. Each file is a dictionary with the weights under `model_state_dict`:
 
