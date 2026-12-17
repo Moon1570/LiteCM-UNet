@@ -49,6 +49,10 @@ weights/               weights_manifest.csv and download link
 | Figure 1 | `06_figures/fig1_sota_comparison.py` |
 | Figure 3 | `06_figures/qualitative_isic2018.ipynb` |
 
+**Training recipes.** On PH2 (Table 4), MK-UNet and UltraLight VM-UNet use the recipe they used for Table 1: AdamW lr 1e-4, weight decay 1e-4, constant learning rate, `structure_loss`, 200 and 150 epochs. The other PH2 networks use the shared recipe described in their notebooks. Each notebook sets its recipe in its CONFIG cell (the PH2 overrides are in `PER_MODEL`).
+
+**Notebook names.** The notebooks were renamed for this repository. The LiteCM-UNet and ablation notebooks keep their working name, "MK-UNet × UltraLight PVM Hybrid", in code identifiers such as `apply_pvm_hybrid` and `HYBRID_STAGES`, because the evaluation notebook and the saved checkpoints refer to them. `evaluate_all_runs.ipynb` finds the other notebooks under their repository names when it runs from a clone, or under their original names in a Kaggle bundle.
+
 ## Environment
 
 All experiments ran on Kaggle with a single NVIDIA Tesla T4, Python 3.12 and PyTorch 2.10 (CUDA 12). The notebooks install `mamba-ssm` 2.3.2 and `causal-conv1d` 1.6.1 from prebuilt wheels built for that combination, so a newer image needs matching wheels from the [mamba](https://github.com/state-spaces/mamba/releases) and [causal-conv1d](https://github.com/Dao-AILab/causal-conv1d/releases) release pages. Other packages: `timm`, `albumentations==1.4.0`, `einops`, `thop`, `monai` (LightM-UNet only).
