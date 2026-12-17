@@ -4,3 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 figures/
+
+# Paper sources (LaTeX zip) and partial browser downloads
+*.zip
+*.crdownload
